@@ -21,12 +21,22 @@ for (const language of ['en', 'es'] as const) {
       await expect(page.getByRole('listitem')).toHaveText([...texts.how]);
       const ways = page.getByRole('group', { name: texts.waysTitle });
       await expect(ways.getByRole('radio')).toHaveCount(WAYS.length);
-      await expect(ways.getByRole('radio', { name: texts.ways.smoke })).toBeChecked();
+      await expect(ways.getByRole('radio', { checked: true })).toHaveCount(0);
+      await expect(page.locator('html')).not.toHaveAttribute('data-way');
+      await expect(page.getByText(texts.pickCue)).toBeVisible();
       await expect(page.getByRole('img', { name: texts.drawing })).toBeVisible();
       await expect(page.getByRole('button')).toHaveText([texts.previewVanish, texts.start]);
       for (const line of [texts.status, texts.lead, texts.privacy, texts.repository]) {
         await expect(page.getByText(line)).toBeVisible();
       }
+      const initialSideways = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(initialSideways).toBe(0);
+      await page.getByText(texts.ways.smoke, { exact: true }).click();
+      await expect(ways.getByRole('radio', { name: texts.ways.smoke })).toBeChecked();
+      await expect(page.locator('html')).toHaveAttribute('data-way', 'smoke');
+      await expect(page.getByText(texts.pickCue)).toBeHidden();
       await page.getByText(texts.ways.fire, { exact: true }).click();
       await expect(page.locator('html')).toHaveAttribute('data-way', 'fire');
       const sideways = await page.evaluate(

@@ -7,11 +7,11 @@ export interface PickerTexts {
   readonly art?: Readonly<Record<WayName, string>> | undefined;
 }
 
-/** The choice of how to leave: only one is on. The page and the panel dress it each in its own way. */
+/** The choice of how to leave: at most one is on. The page and the panel dress it each in its own way. */
 export class Picker {
   readonly #root: HTMLFieldSetElement;
 
-  constructor(root: HTMLFieldSetElement, { title, ways, art }: PickerTexts, way: WayName) {
+  constructor(root: HTMLFieldSetElement, { title, ways, art }: PickerTexts, way?: WayName) {
     this.#root = root;
     const legend = document.createElement('legend');
     legend.textContent = title;
@@ -36,11 +36,16 @@ export class Picker {
       return label;
     });
     root.replaceChildren(legend, ...choices);
-    this.way = way;
+    if (way !== undefined) this.way = way;
+  }
+
+  /** The currently selected effect, or undefined when none has been picked yet. */
+  get chosen(): WayName | undefined {
+    return WAYS.find((name) => this.#input(name)?.checked);
   }
 
   get way(): WayName {
-    return WAYS.find((name) => this.#input(name)?.checked) ?? WAYS[0];
+    return this.chosen ?? WAYS[0];
   }
 
   set way(name: WayName) {

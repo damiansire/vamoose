@@ -166,6 +166,93 @@ h1::after {
 
 /* Collectible manga-panel elemental cards above the stage */
 
+.ways-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.ways-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+  color: var(--seal);
+  pointer-events: none;
+  user-select: none;
+  transition:
+    opacity 0.25s ease,
+    translate 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.ways-cue-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.72rem 0.2rem 0.56rem;
+  border: 1px solid rgb(255 107 74 / 55%);
+  border-left: 3px solid var(--seal);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 100%, 0 100%);
+  background: rgb(255 107 74 / 14%);
+  color: var(--paper);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ways-cue-label::before {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--seal);
+  box-shadow: 0 0 8px var(--seal);
+}
+
+.ways-cue-arrow {
+  width: 2.3rem;
+  height: 1.65rem;
+  margin-bottom: -0.45rem;
+  flex: none;
+  filter: drop-shadow(0 0 6px rgb(255 107 74 / 55%));
+  animation: ways-cue-bob 1.5s ease-in-out infinite;
+}
+
+@keyframes ways-cue-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 2px 5px;
+  }
+}
+
+:root:not([data-scene='invite']) .ways-cue,
+.ways-wrap:has(.ways :checked) .ways-cue {
+  opacity: 0;
+  translate: 0 -4px;
+  visibility: hidden;
+}
+
+@media (width < 36rem) {
+  :root:not([data-scene='invite']) .ways-cue,
+  .ways-wrap:has(.ways :checked) .ways-cue {
+    display: none;
+  }
+}
+
+@media (width >= 36rem) {
+  .ways-cue {
+    position: absolute;
+    top: -0.35rem;
+    left: 9.25rem;
+    z-index: 2;
+    margin-bottom: 0;
+  }
+}
+
 .ways {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(5.2rem, 1fr));
@@ -231,6 +318,55 @@ h1::after {
   background-color: #191f2e;
   border-color: var(--line-strong);
   translate: 0 -2px;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label {
+  animation: ways-invite 2.8s ease-in-out infinite;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:nth-of-type(2) {
+  animation-delay: 0.16s;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:nth-of-type(3) {
+  animation-delay: 0.32s;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:nth-of-type(4) {
+  animation-delay: 0.48s;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:nth-of-type(5) {
+  animation-delay: 0.64s;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:nth-of-type(6) {
+  animation-delay: 0.8s;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:nth-of-type(7) {
+  animation-delay: 0.96s;
+}
+
+:root[data-scene='invite'] .ways:not(:has(:checked)) label:hover {
+  animation-play-state: paused;
+  border-color: var(--seal);
+}
+
+@keyframes ways-invite {
+  0%,
+  100% {
+    border-color: var(--line);
+    box-shadow: none;
+  }
+  20% {
+    border-color: rgb(255 107 74 / 52%);
+    box-shadow: 0 0 14px rgb(255 107 74 / 16%);
+  }
+  42% {
+    border-color: var(--line);
+    box-shadow: none;
+  }
 }
 
 .ways label:has(:checked) {
@@ -322,6 +458,10 @@ h1::after {
 
 :root:not([data-scene='invite']) .preview-dock {
   display: none;
+}
+
+:root[data-scene='invite']:not([data-way]) .preview-dock {
+  border-left-color: var(--seal);
 }
 
 .preview-note {

@@ -64,20 +64,23 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
 
 const ways = document.querySelector<HTMLFieldSetElement>('.ways');
 if (!ways) throw new Error('index.html has no .ways');
-const picker = new Picker(
-  ways,
-  { title: texts.waysTitle, ways: texts.ways, art: WAY_ART },
-  'smoke',
-);
+const picker = new Picker(ways, { title: texts.waysTitle, ways: texts.ways, art: WAY_ART });
 
 const cameraMatchElement = document.querySelector<HTMLDetailsElement>('.camera-match');
 if (!cameraMatchElement) throw new Error('index.html has no .camera-match');
 const cameraMatch = new CameraMatchPicker(cameraMatchElement, texts.cameraMatch);
 
+const ensureWay = () => {
+  const way = picker.way;
+  if (!picker.chosen) picker.way = way;
+  stage.setWay(way);
+};
+
 let off = new AbortController();
 let preview: DemoPreview | undefined;
 const stage = new Stage(texts, {
   start: () => {
+    ensureWay();
     preview?.stop();
     preview = undefined;
     off = new AbortController();
@@ -87,6 +90,7 @@ const stage = new Stage(texts, {
     off.abort();
   },
   demoDown: () => {
+    ensureWay();
     preview?.startHold(picker.way);
   },
   demoUp: () => {
@@ -97,7 +101,6 @@ const stage = new Stage(texts, {
   },
 });
 
-stage.setWay(picker.way);
 preview = new DemoPreview(stage, cameraMatch, (gone) => {
   stage.setDemoButton(gone ? texts.previewReturn : texts.previewVanish);
 });
