@@ -27,6 +27,7 @@ export interface Texts {
   readonly tryTitle: string;
   readonly tryLead: string;
   readonly waysTitle: string;
+  readonly pickCue: string;
   readonly ways: Readonly<Record<WayName, string>>;
   readonly cameraMatch: CameraMatchTexts;
   readonly repository: string;
@@ -81,6 +82,7 @@ export const TEXTS: Readonly<Record<Language, Texts>> = {
     tryTitle: 'Your turn — live camera',
     tryLead: 'Open your webcam to test the hand seal and vanish in your own room.',
     waysTitle: 'How you leave',
+    pickCue: 'Click an effect to preview',
     ways: {
       smoke: 'Smoke and a log',
       crows: 'Crows',
@@ -165,6 +167,7 @@ export const TEXTS: Readonly<Record<Language, Texts>> = {
     tryTitle: 'Tu turno — cámara en vivo',
     tryLead: 'Abrí tu cámara para probar el sello y desaparecer en tu propio cuarto.',
     waysTitle: 'Cómo te vas',
+    pickCue: 'Elegí un efecto para probarlo',
     ways: {
       smoke: 'Humo y un tronco',
       crows: 'Cuervos',
